@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+:root{--ink:#211e36;--muted:#605f73;--violet:#593cc5;--line:#e4e1ec;--lime:#cefa78}
+body{margin:0;background:#f7f6fa;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,93%);margin:auto}
+header,.top,.filtros,.linea,.fila,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid #dcd8e6;font-size:13px}
+header b,small{letter-spacing:1.5px;font-weight:750;font-size:12px}
+i{display:inline-block;background:var(--violet);width:7px;height:16px;transform:skew(-22deg);box-shadow:10px 0 #987eed,20px 0 #bcaaff;margin:0 30px 0 4px;vertical-align:-3px}
+header span{margin-right:auto;border:1px solid #d4c9fb;background:#eee9ff;color:#5334ae;font-weight:650;border-radius:40px;padding:4px 10px;font-size:11px}
+a,.csv{color:var(--violet);text-underline-offset:4px;font-weight:600}
+.top{margin:28px 0;align-items:end}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,5.2vw,66px);letter-spacing:-.045em;word-spacing:.06em;line-height:1.1}
+h1 span{color:var(--violet)}
+h2{font-size:22px;letter-spacing:-.04em}
+p{margin-top:7px;color:var(--muted)}
+label{font-size:13px;font-weight:600;display:block}
+select,button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+select{display:block;min-width:155px;margin-top:6px}
+button:hover,select:hover{border-color:var(--violet)}
+#kpi{background:var(--ink);color:white;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0}
+#kpi div{padding:0 28px;border-right:1px solid #47435b}
+#kpi div:last-child{border:none}
+#kpi b{display:block;font-size:clamp(24px,2.7vw,36px);letter-spacing:-.04em}
+#kpi div:nth-child(3) b,small{color:var(--lime)}
+#kpi span{color:#ddd9ec;font-size:14px}
+.paneles,.prueba{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 30px}
+.caja{background:white;padding:24px 26px;border-radius:16px;border:1px solid var(--line)}
+.caja p,.pie{font-size:13px}
+#embudo,#costos{margin:18px 0}
+.fila{font-size:14px;margin:12px 0 5px}
+.fila b{margin-left:auto}
+.fila span{color:var(--muted);width:58px;text-align:right;font-size:13px}
+.pista{background:#efedf5;border-radius:4px}
+.pista div{height:13px;background:var(--violet);border-radius:4px;min-width:2px}
+#costos .pista div{height:16px;background:#7461c5}
+#costos .pista:nth-child(2) div{background:#246653}
+.tabs{background:#f2f0f7;padding:4px;gap:2px;border-radius:10px;margin:14px 0}
+.tabs button{flex:1;padding:7px 2px;background:transparent;border:1px solid transparent;font-size:13px;font-weight:600}
+.tabs button[aria-pressed=true]{color:white;background:var(--violet)}
+.tabs button:hover{border-color:var(--violet)}
+#lectura{padding:12px 14px;background:#f0f7e5;color:#28452d;border-radius:8px}
+.csv{border:none;background:transparent;font-size:14px;padding:6px 0}
+.tabla{overflow:auto;border-radius:12px;background:white;margin-top:14px}
+table{width:100%;text-align:right;white-space:nowrap;border-spacing:0;font-size:14px}
+th,td{padding:15px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:650}
+td:nth-child(8){font-weight:bold;color:var(--violet)}
+.prueba{background:var(--ink);color:white;border-radius:14px;padding:30px;gap:6%;align-items:center;margin:36px 0}
+.prueba p{color:#ddd9ec;font-size:14px;margin-bottom:16px}
+input{width:100%;accent-color:var(--lime);margin:16px 0}
+output{color:var(--lime);float:right}
+#escenario b{display:block;font-size:30px;color:var(--lime);letter-spacing:-.04em}
+footer{max-width:850px;padding-bottom:48px}
+footer p{margin:15px 0}
+@media(max-width:900px){
+.top,.linea{flex-wrap:wrap}.paneles,.prueba{grid-template-columns:1fr;gap:14px}
+#kpi{grid-template-columns:1fr 1fr;row-gap:20px}#kpi div:nth-child(2){border:0}
+}
+@media(max-width:540px){
+header a{display:none}header{gap:5px;justify-content:space-between}header span{margin:0;font-size:9px}header b{font-size:10px}
+.caja,.prueba{padding:17px 14px}#kpi div{padding:0 11px}#kpi span{font-size:12px}
+.filtros{width:100%;gap:6px}.filtros label{flex:1;font-size:12px}
+select{min-width:0;width:100%;padding:9px 5px}
+.tabs button{font-size:11px}.fila{font-size:13px;gap:4px}
+h2{font-size:20px}.linea{gap:2px}h1{font-size:37px}
+}

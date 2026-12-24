@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Del clic al cliente · Marketing digital</title>
+<link rel="stylesheet" href="estilo.css">
+<main>
+<header><b><i></i> MARKETING DIGITAL</b><span>SIMULACIÓN · CLP</span><a href="#metodo">Metodología ↓</a></header>
+<section class="top">
+<div><h1>Del clic al cliente<span>.</span></h1><p>Captación de clientes para un servicio de limpieza a domicilio.</p></div>
+<div class="filtros">
+<label>Período<select id="mes"><option value="">Abr – Jun 2026</option><option value="2026-04">Abril 2026</option><option value="2026-05">Mayo 2026</option><option value="2026-06">Junio 2026</option></select></label>
+<label>Página de destino<select id="pagina"><option value="">Ambas páginas</option><option>General</option><option>Cotización</option></select></label>
+</div></section>
+<div id="kpi" aria-live="polite"></div>
+<div class="paneles">
+<section class="caja"><h2>Embudo de captación</h2><p id="alcance"></p><div id="embudo"></div><p id="nota"></p></section>
+<section class="caja"><h2>Costo por resultado</h2>
+<div class="tabs" role="group" aria-label="Elegir resultado">
+<button id="whatsapp">Clic WhatsApp</button><button id="conversaciones">Conversación</button><button id="clientes" aria-pressed="true">Cliente</button></div>
+<div id="costos" aria-live="polite"></div><p id="lectura"></p></section>
+</div>
+<div class="linea"><h2>Rendimiento por campaña</h2><button class="csv" id="descarga">Descargar selección ↓ CSV</button></div>
+<div class="tabla" tabindex="0" role="region" aria-label="Resultados por campaña">
+<table><thead><tr><th>Campaña</th><th>Inversión</th><th>CTR</th><th>CPC</th><th>WhatsApp¹</th><th>Chats</th><th>Clientes</th><th>CPA</th><th>Ingresos</th><th>ROAS</th></tr></thead><tbody></tbody></table></div>
+<p class="pie">¹ Sesiones con al menos un clic en WhatsApp. Los chats cuentan conversaciones recibidas.</p>
+<section class="prueba"><div><small>SIMULADOR DE PRESUPUESTO</small><h2>¿Y si cambiamos la inversión?</h2>
+<p>Traslada parte del presupuesto de prospección a búsqueda. El gasto total se mantiene y remarketing queda igual.</p>
+<label for="mover">Porcentaje de prospección que se traslada <output id="porcentaje"></output></label><input id="mover" type="range" min="0" max="30" step="5" value="10">
+</div><div><div id="escenario" aria-live="polite"></div><p>Ejercicio teórico con costos por cliente constantes. El rendimiento puede cambiar al ampliar la audiencia o aumentar la inversión.</p></div></section>
+<footer id="metodo"><h2>Cómo leer este caso</h2>
+<p>Todos los datos son ficticios. La simulación combina inversión publicitaria, eventos de la web y ventas del CRM. Cada clic publicitario genera una sesión. Varios clics en WhatsApp en la misma sesión cuentan una sola vez. Las conversaciones y primeras ventas se atribuyen a la sesión de origen hasta el día 7 inclusive.</p>
+<p>El CTR divide clics publicitarios por impresiones. El CPC divide inversión por clics y el CPA divide inversión por clientes nuevos. El ROAS indica ingresos atribuidos por cada peso invertido, antes de descontar costos.</p>
+<a href="https://github.com/frana00/marketing-conversiones">Ver análisis en Python y SQL ↗</a> · <a href="embudo.csv" download>Datos completos ↓ CSV</a></footer>
+</main>
+<script src="datos.js"></script><script src="panel.js"></script>
+</html>
