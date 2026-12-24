@@ -1,5 +1,7 @@
 # Del clic al cliente · Marketing digital
 
+[![Calidad de datos](https://github.com/frana00/marketing-conversiones/actions/workflows/calidad.yml/badge.svg?branch=main)](https://github.com/frana00/marketing-conversiones/actions/workflows/calidad.yml) · [Arquitectura y diccionario](docs/guia.md) · [Pruebas](tests/)
+
 **¿Qué campaña conviene potenciar si la meta es conseguir clientes?** En este caso de limpieza a domicilio, prospección consigue el clic en WhatsApp más barato. Sin embargo, adquirir un cliente por esa vía cuesta **$45.000**, el triple que en búsqueda.
 
 **[Explorar el dashboard](https://frana00.github.io/marketing-conversiones/)** · [Python y pandas](analizar.py) · [Consultas SQL](embudo.sql) · [Resultados por campaña](campanas.csv)

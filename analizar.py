@@ -7,8 +7,18 @@ RUTA = Path(__file__).parent
 GRUPO = ['mes','campana','pagina']
 
 
-def analizar():
-    pauta, web, crm = [pd.read_csv(RUTA / f'{nombre}.csv') for nombre in ('pauta','eventos','crm')]
+def analizar(ruta=RUTA):
+    pauta, web, crm = [pd.read_csv(ruta / f'{nombre}.csv') for nombre in ('pauta','eventos','crm')]
+    if (pauta.isna().any().any() or web.isna().any().any()
+            or crm.drop(columns='dia_venta').isna().any().any()):
+        raise ValueError('Falta un dato obligatorio')
+    if (pauta[['gasto','impresiones','clics']] < 0).any().any():
+        raise ValueError('Pauta con valores negativos')
+    if not crm.dia_contacto.between(0,7).all():
+        raise ValueError('Contacto fuera de la ventana')
+    ventas = crm.dia_venta.notna()
+    if crm.loc[ventas,'importe'].le(0).any() or crm.loc[~ventas,'importe'].ne(0).any():
+        raise ValueError('Importe incompatible con el estado de venta')
     if pauta.duplicated(GRUPO).any() or crm.sesion.duplicated().any():
         raise ValueError('Se duplicó una clave de pauta o del CRM')
     if web.drop_duplicates(['sesion']+GRUPO).sesion.duplicated().any():
